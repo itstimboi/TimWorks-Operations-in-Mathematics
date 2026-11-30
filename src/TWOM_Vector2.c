@@ -1,296 +1,216 @@
-#include <TWOM/TWOM.h>
+#include <TWOM/TWOM_Vector2.h>
+#include <math.h>
 
-/*
-   ,---.                               
- .--.'  \      _,..---._   _,..---._   
- \==\-/\ \   /==/,   -  \/==/,   -  \  
- /==/-|_\ |  |==|   _   _\==|   _   _\ 
- \==\,   - \ |==|  .=.   |==|  .=.   | 
- /==/ -   ,| |==|,|   | -|==|,|   | -| 
-/==/-  /\ - \|==|  '='   /==|  '='   / 
-\==\ _.\=\.-'|==|-,   _`/|==|-,   _`/  
- `--`        `-.`.____.' `-.`.____.'   
+/* Construction */
 
-*/
-
-TWOM_Vector2d TWOM_Vector2d_Add(
-    TWOM_Vector2d a,
-    TWOM_Vector2d b)
+TWOM_Vector2 TWOM_Vector2Make(float x, float y)
 {
-    TWOM_Vector2d result;
-
-    result.x = a.x + b.x;
-    result.y = a.y + b.y;
-
-    return result;
+    TWOM_Vector2 v;
+    v.x = x;
+    v.y = y;
+    return v;
 }
 
-TWOM_Vector2f TWOM_Vector2f_Add(
-    TWOM_Vector2f a,
-    TWOM_Vector2f b)
+TWOM_Vector2 TWOM_Vector2Zero(void)
 {
-    TWOM_Vector2f result;
-
-    result.x = a.x + b.x;
-    result.y = a.y + b.y;
-
-    return result;
+    return TWOM_Vector2Make(0.0f, 0.0f);
 }
 
-TWOM_Vector2i TWOM_Vector2i_Add(
-    TWOM_Vector2i a,
-    TWOM_Vector2i b)
+TWOM_Vector2 TWOM_Vector2One(void)
 {
-    TWOM_Vector2i result;
-
-    result.x = a.x + b.x;
-    result.y = a.y + b.y;
-
-    return result;
+    return TWOM_Vector2Make(1.0f, 1.0f);
 }
 
-/*
-   ,-,--.                         ,--.--------.              ,---.       _,.----.  ,--.--------.  
- ,-.'-  _\ .--.-. .-.-.   _..---./==/,  -   , -\.-.,.---.  .--.'  \    .' .' -   \/==/,  -   , -\ 
-/==/_ ,_.'/==/ -|/=/  | .' .'.-. \==\.-.  - ,-./==/  `   \ \==\-/\ \  /==/  ,  ,-'\==\.-.  - ,-./ 
-\==\  \   |==| ,||=| -|/==/- '=' /`--`\==\- \ |==|-, .=., |/==/-|_\ | |==|-   |  . `--`\==\- \    
- \==\ -\  |==|- | =/  ||==|-,   '      \==\_ \|==|   '='  /\==\,   - \|==|_   `-' \     \==\_ \   
- _\==\ ,\ |==|,  \/ - ||==|  .=. \     |==|- ||==|- ,   .' /==/ -   ,||==|   _  , |     |==|- |   
-/==/\/ _ ||==|-   ,   //==/- '=' ,|    |==|, ||==|_  . ,'./==/-  /\ - \==\.       /     |==|, |   
-\==\ - , //==/ , _  .'|==|   -   /     /==/ -//==/  /\ ,  )==\ _.\=\.-'`-.`.___.-'      /==/ -/   
- `--`---' `--`..---'  `-._`.___,'      `--`--``--`-`--`--' `--`                         `--`--`   
+/* Arithmetic */
 
-*/
-
-TWOM_Vector2d TWOM_Vector2d_Subtract(
-    TWOM_Vector2d a,
-    TWOM_Vector2d b)
+TWOM_Vector2 TWOM_Vector2Add(TWOM_Vector2 a, TWOM_Vector2 b)
 {
-    TWOM_Vector2d result;
-
-    result.x = a.x - b.x;
-    result.y = a.y - b.y;
-
-    return result;
+    return TWOM_Vector2Make(a.x + b.x, a.y + b.y);
 }
 
-TWOM_Vector2f TWOM_Vector2f_Subtract(
-    TWOM_Vector2f a,
-    TWOM_Vector2f b)
+TWOM_Vector2 TWOM_Vector2Sub(TWOM_Vector2 a, TWOM_Vector2 b)
 {
-    TWOM_Vector2f result;
-
-    result.x = a.x - b.x;
-    result.y = a.y - b.y;
-
-    return result;
+    return TWOM_Vector2Make(a.x - b.x, a.y - b.y);
 }
 
-TWOM_Vector2i TWOM_Vector2i_Subtract(
-    TWOM_Vector2i a,
-    TWOM_Vector2i b)
+TWOM_Vector2 TWOM_Vector2Mul(TWOM_Vector2 a, TWOM_Vector2 b)
 {
-    TWOM_Vector2i result;
-
-    result.x = a.x - b.x;
-    result.y = a.y - b.y;
-
-    return result;
+    return TWOM_Vector2Make(a.x * b.x, a.y * b.y);
 }
 
-/*
-   ,-,--.    _,.----.    ,---.                    ,----.  
- ,-.'-  _\ .' .' -   \ .--.'  \       _.-.     ,-.--` , \ 
-/==/_ ,_.'/==/  ,  ,-' \==\-/\ \    .-,.'|    |==|-  _.-` 
-\==\  \   |==|-   |  . /==/-|_\ |  |==|, |    |==|   `.-. 
- \==\ -\  |==|_   `-' \\==\,   - \ |==|- |   /==/_ ,    / 
- _\==\ ,\ |==|   _  , |/==/ -   ,| |==|, |   |==|    .-'  
-/==/\/ _ |\==\.       /==/-  /\ - \|==|- `-._|==|_  ,`-._ 
-\==\ - , / `-.`.___.-'\==\ _.\=\.-'/==/ - , ,/==/ ,     / 
- `--`---'              `--`        `--`-----'`--`-----``  
-
-*/
-
-TWOM_Vector2d TWOM_Vector2d_Scale(
-    TWOM_Vector2d vector,
-    double scalar)
+TWOM_Vector2 TWOM_Vector2Div(TWOM_Vector2 a, TWOM_Vector2 b)
 {
-    TWOM_Vector2d result;
+    if (b.x == 0.0f || b.y == 0.0f)
+        return TWOM_Vector2Zero();
 
-    result.x = vector.x * scalar;
-    result.y = vector.y * scalar;
-
-    return result;
+    return TWOM_Vector2Make(a.x / b.x, a.y / b.y);
 }
 
-TWOM_Vector2f TWOM_Vector2f_Scale(
-    TWOM_Vector2f vector,
-    float scalar)
+TWOM_Vector2 TWOM_Vector2Scale(TWOM_Vector2 v, float scalar)
 {
-    TWOM_Vector2f result;
-
-    result.x = vector.x * scalar;
-    result.y = vector.y * scalar;
-
-    return result;
+    return TWOM_Vector2Make(v.x * scalar, v.y * scalar);
 }
 
-TWOM_Vector2i TWOM_Vector2i_Scale(
-    TWOM_Vector2i vector,
-    int scalar)
+TWOM_Vector2 TWOM_Vector2Negate(TWOM_Vector2 v)
 {
-    TWOM_Vector2i result;
-
-    result.x = vector.x * scalar;
-    result.y = vector.y * scalar;
-
-    return result;
+    return TWOM_Vector2Make(-v.x, -v.y);
 }
 
-/*
-                _,.---._    ,--.--------.  
-  _,..---._   ,-.' , -  `. /==/,  -   , -\ 
-/==/,   -  \ /==/_,  ,  - \\==\.-.  - ,-./ 
-|==|   _   _\==|   .=.     |`--`\==\- \    
-|==|  .=.   |==|_ : ;=:  - |     \==\_ \   
-|==|,|   | -|==| , '='     |     |==|- |   
-|==|  '='   /\==\ -    ,_ /      |==|, |   
-|==|-,   _`/  '.='. -   .'       /==/ -/   
-`-.`.____.'     `--`--''         `--`--`   
+/* Magnitude */
 
-*/
-
-double TWOM_Vector2d_Dot(
-    TWOM_Vector2d a,
-    TWOM_Vector2d b)
+float TWOM_Vector2LengthSqr(TWOM_Vector2 v)
 {
-    return (a.x * b.x) + (a.y * b.y);
+    return v.x * v.x + v.y * v.y;
 }
 
-float TWOM_Vector2f_Dot(
-    TWOM_Vector2f a,
-    TWOM_Vector2f b)
+float TWOM_Vector2Length(TWOM_Vector2 v)
 {
-    return (a.x * b.x) + (a.y * b.y);
+    return (float)sqrt((double)TWOM_Vector2LengthSqr(v));
 }
 
-int TWOM_Vector2i_Dot(
-    TWOM_Vector2i a,
-    TWOM_Vector2i b)
+TWOM_Vector2 TWOM_Vector2Normalize(TWOM_Vector2 v)
 {
-    return (a.x * b.x) + (a.y * b.y);
-}
-
-/*
-               ,----.  .-._            _,---. ,--.--------. ,--.-,,-,--, 
-   _.-.     ,-.--` , \/==/ \  .-._ _.='.'-,  Y==/,  -   , -Y==/  /|=|  | 
- .-,.'|    |==|-  _.-`|==|, \/ /, /==.'-     |==\.-.  - ,-./==|_ ||=|, | 
-|==|, |    |==|   `.-.|==|-  \|  /==/ -   .-' `--`\==\- \  |==| ,|/=| _| 
-|==|- |   /==/_ ,    /|==| ,  | -|==|_   /_,-.     \==\_ \ |==|- `-' _ | 
-|==|, |   |==|    .-' |==| -   _ |==|  , \_.' )    |==|- | |==|  _     | 
-|==|- `-._|==|_  ,`-._|==|  /\ , \==\-  ,    (     |==|, | |==|   .-. ,\ 
-/==/ - , ,/==/ ,     //==/, | |- |/==/ _  ,  /     /==/ -/ /==/, //=/  | 
-`--`-----'`--`-----`` `--`./  `--``--`------'      `--`--` `--`-' `-`--` 
-
-*/
-
-
-double TWOM_Vector2d_Length(
-    TWOM_Vector2d vector)
-{
-    return TWOM_SQRTd(
-        vector.x * vector.x +
-        vector.y * vector.y);
-}
-
-float TWOM_Vector2f_Length(
-    TWOM_Vector2f vector)
-{
-    return TWOM_SQRTf(
-        vector.x * vector.x +
-        vector.y * vector.y);
-}
-
-int TWOM_Vector2i_Length(
-    TWOM_Vector2i vector)
-{
-    return TWOM_SQRTi(
-        vector.x * vector.x +
-        vector.y * vector.y);
-}
-
-/*
- .-._          _,.---._                       ___    ,---.                 .=-.-.             ,----.  
-/==/ \  .-._ ,-.' , -  `.   .-.,.---.  .-._ .'=.'\ .--.'  \       _.-.    /==/_ /,--,----. ,-.--` , \ 
-|==|, \/ /, /==/_,  ,  - \ /==/  `   \/==/ \|==|  |\==\-/\ \    .-,.'|   |==|, |/==/` - ./|==|-  _.-` 
-|==|-  \|  |==|   .=.     |==|-, .=., |==|,|  / - |/==/-|_\ |  |==|, |   |==|  |`--`=/. / |==|   `.-. 
-|==| ,  | -|==|_ : ;=:  - |==|   '='  /==|  \/  , |\==\,   - \ |==|- |   |==|- | /==/- / /==/_ ,    / 
-|==| -   _ |==| , '='     |==|- ,   .'|==|- ,   _ |/==/ -   ,| |==|, |   |==| ,|/==/- /-.|==|    .-'  
-|==|  /\ , |\==\ -    ,_ /|==|_  . ,'.|==| _ /\   /==/-  /\ - \|==|- `-._|==|- /==/, `--`\==|_  ,`-._ 
-/==/, | |- | '.='. -   .' /==/  /\ ,  )==/  / / , |==\ _.\=\.-'/==/ - , ,/==/. |==\-  -, /==/ ,     / 
-`--`./  `--`   `--`--''   `--`-`--`--'`--`./  `--` `--`        `--`-----'`--`-` `--`.-.--`--`-----``  
-
-*/
-
-TWOM_Vector2d TWOM_Vector2d_Normalize(
-    TWOM_Vector2d vector)
-{
-    TWOM_Vector2d result;
-    double length;
-
-    length = TWOM_Vector2d_Length(vector);
-
-    if (length == 0.0)
-    {
-        result.x = 0.0;
-        result.y = 0.0;
-        return result;
-    }
-
-    result.x = vector.x / length;
-    result.y = vector.y / length;
-
-    return result;
-}
-
-TWOM_Vector2f TWOM_Vector2f_Normalize(
-    TWOM_Vector2f vector)
-{
-    TWOM_Vector2f result;
     float length;
 
-    length = TWOM_Vector2f_Length(vector);
+    length = TWOM_Vector2Length(v);
 
     if (length == 0.0f)
-    {
-        result.x = 0.0f;
-        result.y = 0.0f;
-        return result;
-    }
+        return TWOM_Vector2Zero();
 
-    result.x = vector.x / length;
-    result.y = vector.y / length;
-
-    return result;
+    return TWOM_Vector2Scale(v, 1.0f / length);
 }
 
-TWOM_Vector2i TWOM_Vector2i_Normalize(
-    TWOM_Vector2i vector)
+/* Geometry */
+
+float TWOM_Vector2Dot(TWOM_Vector2 a, TWOM_Vector2 b)
 {
-    TWOM_Vector2i result;
-    double length;
+    return a.x * b.x + a.y * b.y;
+}
 
-    length = TWOM_Vector2i_Length(vector);
+float TWOM_Vector2DistanceSqr(TWOM_Vector2 a, TWOM_Vector2 b)
+{
+    TWOM_Vector2 delta;
 
-    if (length == 0.0)
-    {
-        result.x = 0;
-        result.y = 0;
-        return result;
-    }
+    delta = TWOM_Vector2Sub(a, b);
 
-    result.x = (int)((double)vector.x / length);
-    result.y = (int)((double)vector.y / length);
+    return TWOM_Vector2LengthSqr(delta);
+}
 
-    return result;
+float TWOM_Vector2Distance(TWOM_Vector2 a, TWOM_Vector2 b)
+{
+    return (float)sqrt((double)TWOM_Vector2DistanceSqr(a, b));
+}
+
+/* Scalar 2D cross product */
+
+float TWOM_Vector2Cross(TWOM_Vector2 a, TWOM_Vector2 b)
+{
+    return a.x * b.y - a.y * b.x;
+}
+
+TWOM_Vector2 TWOM_Vector2Perpendicular(TWOM_Vector2 v)
+{
+    return TWOM_Vector2Make(-v.y, v.x);
+}
+
+TWOM_Vector2 TWOM_Vector2Reflect(TWOM_Vector2 v, TWOM_Vector2 normal)
+{
+    float dot;
+    TWOM_Vector2 n;
+
+    n = TWOM_Vector2Normalize(normal);
+    dot = TWOM_Vector2Dot(v, n);
+
+    return TWOM_Vector2Sub(v, TWOM_Vector2Scale(n, 2.0f * dot));
+}
+
+TWOM_Vector2 TWOM_Vector2Project(TWOM_Vector2 v, TWOM_Vector2 onto)
+{
+    float denominator;
+
+    denominator = TWOM_Vector2LengthSqr(onto);
+
+    if (denominator == 0.0f)
+        return TWOM_Vector2Zero();
+
+    return TWOM_Vector2Scale(
+        onto,
+        TWOM_Vector2Dot(v, onto) / denominator
+    );
+}
+
+/* Interpolation */
+
+TWOM_Vector2 TWOM_Vector2Lerp(TWOM_Vector2 a, TWOM_Vector2 b, float t)
+{
+    return TWOM_Vector2Make(
+        a.x + (b.x - a.x) * t,
+        a.y + (b.y - a.y) * t
+    );
+}
+
+TWOM_Vector2 TWOM_Vector2MoveTowards(
+    TWOM_Vector2 current,
+    TWOM_Vector2 target,
+    float maxDistance)
+{
+    TWOM_Vector2 delta;
+    float distance;
+
+    delta = TWOM_Vector2Sub(target, current);
+    distance = TWOM_Vector2Length(delta);
+
+    if (distance == 0.0f || distance <= maxDistance)
+        return target;
+
+    if (maxDistance < 0.0f)
+        maxDistance = 0.0f;
+
+    return TWOM_Vector2Add(
+        current,
+        TWOM_Vector2Scale(delta, maxDistance / distance)
+    );
+}
+
+/* Utility */
+
+TWOM_Vector2 TWOM_Vector2ClampMagnitude(TWOM_Vector2 v, float maxLength)
+{
+    float length;
+
+    if (maxLength < 0.0f)
+        maxLength = 0.0f;
+
+    length = TWOM_Vector2Length(v);
+
+    if (length <= maxLength || length == 0.0f)
+        return v;
+
+    return TWOM_Vector2Scale(v, maxLength / length);
+}
+
+int TWOM_Vector2Equal(TWOM_Vector2 a, TWOM_Vector2 b)
+{
+    return a.x == b.x && a.y == b.y;
+}
+
+float TWOM_Vector2Angle(TWOM_Vector2 a, TWOM_Vector2 b)
+{
+    float denominator;
+    float cosine;
+
+    denominator = TWOM_Vector2Length(a) * TWOM_Vector2Length(b);
+
+    if (denominator == 0.0f)
+        return 0.0f;
+
+    cosine = TWOM_Vector2Dot(a, b) / denominator;
+
+    if (cosine > 1.0f)
+        cosine = 1.0f;
+
+    if (cosine < -1.0f)
+        cosine = -1.0f;
+
+    return (float)acos((double)cosine);
 }
